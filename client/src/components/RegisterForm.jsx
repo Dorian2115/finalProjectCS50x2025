@@ -191,6 +191,7 @@ function RegisterForm({ onSuccess, onSwitchToLogin }) {
                     confirmPassword: validateField(
                       "confirmPassword",
                       e.target.value,
+                      password,
                     ),
                   }));
                 }
@@ -202,6 +203,7 @@ function RegisterForm({ onSuccess, onSwitchToLogin }) {
                   confirmPassword: validateField(
                     "confirmPassword",
                     confirmPassword,
+                    password,
                   ),
                 }));
               }}
