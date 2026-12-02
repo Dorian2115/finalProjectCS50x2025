@@ -46,7 +46,6 @@ router.post(
           displayName: user.displayName,
         },
       });
-      console.log(user);
     } catch (err) {
       console.error(err);
       response.status(500).json({ error: "Failed to login" });
@@ -68,7 +67,6 @@ router.post(
     .isLength({ min: 8, max: 100 })
     .withMessage("Hasło musi mieć od 8 do 100 znaków"),
   async (request, response) => {
-    console.log("Zaczynam tworzenie konta");
     const errors = validationResult(request);
     if (!errors.isEmpty()) {
       const errorMessages = errors.array().map((err) => err.msg);
@@ -99,7 +97,6 @@ router.post(
           expiresIn: process.env.JWT_EXPIRES_IN || "1h",
         },
       );
-      console.log(user);
       response.status(201).json({
         token,
         user: {
