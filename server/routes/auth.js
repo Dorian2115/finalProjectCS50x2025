@@ -97,6 +97,7 @@ router.post(
           expiresIn: process.env.JWT_EXPIRES_IN || "1h",
         },
       );
+
       response.status(201).json({
         token,
         user: {

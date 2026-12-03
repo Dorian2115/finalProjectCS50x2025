@@ -5,25 +5,6 @@ const express = require("express");
 const request = require("supertest");
 
 process.env.JWT_SECRET = "test-secret";
-/*
-mockujesz User i bcrypt
-
-POST /api/auth/login
-[ ] zły email → 400
-[ ] brak hasła → 400
-[ ] user nie istnieje → 404
-[ ] złe hasło → 401
-[ ] OK → 200 + token w odpowiedzi
-[ ] wyjątek z bazy → 500
-POST /api/auth/register
-[ ] walidacja → 400
-[ ] email zajęty → 409
-[ ] OK → 201; sprawdź, że w odpowiedzi nie ma passwordHash
-PUT (profil i zmiana hasła — sprawdź ścieżki w routes/auth.js)
-[ ] bez tokena → 401
-[ ] 404 / 409 / 401 zgodnie z kodem
-[ ] OK
-*/
 
 const app = express();
 app.use(express.json());
@@ -105,7 +86,8 @@ test("POST /api/auth/login dla dobrego hasła zwraca 200", async () => {
 });
 
 test("POST /api/auth/login dla błedu bazy zwraca 500", async () => {
-  User.findOne.mockRejectedValue(new Error("Failed to login"));
+  jest.spyOn(console, "error").mockImplementation(() => {});
+  User.findOne.mockRejectedValue(new Error("DB down"));
 
   const response = await request(app)
     .post("/api/auth/login")
@@ -114,4 +96,18 @@ test("POST /api/auth/login dla błedu bazy zwraca 500", async () => {
   expect(response.status).toBe(500);
   expect(response.body.error).toContain("Failed to login");
   expect(User.findOne).toHaveBeenCalledWith({ email: "test@example.com" });
+});
+
+test("POST /api/auth/register dla nieprawidłowej nazwy użytkownika zwraca 400", async () => {
+  const response = await request(app).post("/api/auth/register").send({
+    email: "test@example.com",
+    password: "password123",
+    displayName: "Te",
+  });
+
+  expect(response.status).toBe(400);
+  expect(response.body.error).toContain(
+    "Imię/nazwa musi mieć od 3 do 20 znaków",
+  );
+  expect(User.findOne).not.toHaveBeenCalled();
 });
