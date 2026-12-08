@@ -79,7 +79,7 @@ test("confrimPassword nie moze być różny", () => {
   );
 });
 
-test("confrimPassword nie moze być różny", () => {
+test("confirmPassword jest prawidłowy", () => {
   expect(validateField("confirmPassword", "testPassword", "testPassword")).toBe(
     "",
   );

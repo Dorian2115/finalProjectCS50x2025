@@ -8,3 +8,5 @@ mockujesz axios
 [ ] GET /playlists — Spotify zwraca 401 → Twoja trasa też zwraca 401 (przekazanie statusu)
 [ ] pozostałe GET-y: sukces + błąd axios → 500 
 */
+
+test.todo();
