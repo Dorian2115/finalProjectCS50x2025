@@ -9,3 +9,5 @@ mockujesz Favorite, User
 [ ] DELETE /:id → 404 gdy brak, 200 gdy usunięto
 [ ] bezpieczeństwo: czy user A może usunąć ulubione usera B? Napisz test, który to sprawdza.
 */
+
+test.todo();
